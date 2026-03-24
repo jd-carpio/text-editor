@@ -21,7 +21,7 @@ public class LinkedListInt {
      * Constructs a new, empty linked list.
      */
     public LinkedListInt() {
-        this.first = null;
+    this.first = null;
     }
 
     /**

@@ -1,39 +1,59 @@
 package edu.grinnell.csc207.texteditor;
 
+
 /**
  * A naive implementation of a text buffer using a <code>String</code>.
  */
 public class SimpleStringBuffer implements Buffer {
+
+    private String buffer;
+    private int cursorIndex;
+
+    public SimpleStringBuffer() {
+        this.buffer = "";
+        this.cursorIndex = 0;
+    }
+
     public void insert(char ch) {
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+        int end = buffer.length();
+        buffer = buffer.substring(0, cursorIndex) + ch + buffer.substring(cursorIndex, end);
+        cursorIndex++;
     }
 
     public void delete() {
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+        int end = buffer.length();
+        if (cursorIndex > 0) {
+            buffer = buffer.substring(0, cursorIndex - 1) + buffer.substring(cursorIndex, end);
+            cursorIndex--;
+        }
     }
 
     public int getCursorPosition() {
-        throw new UnsupportedOperationException("Unimplemented method 'getCursorPosition'");
+        return cursorIndex;
     }
 
     public void moveLeft() {
-        throw new UnsupportedOperationException("Unimplemented method 'moveLeft'");
+        cursorIndex = Math.max(0, cursorIndex - 1);
     }
 
     public void moveRight() {
-        throw new UnsupportedOperationException("Unimplemented method 'moveRight'");
+        cursorIndex = Math.min(buffer.length(), cursorIndex + 1);
     }
 
     public int getSize() {
-        throw new UnsupportedOperationException("Unimplemented method 'getSize'");
+        return buffer.length();
     }
 
     public char getChar(int i) {
-        throw new UnsupportedOperationException("Unimplemented method 'getChar'");
+        if (i >= buffer.length() || i < 0) {
+            throw new IndexOutOfBoundsException(i);
+        } else {
+            return buffer.charAt(i);
+        }
     }
 
     @Override
     public String toString() {
-        throw new UnsupportedOperationException("Unimplemented method 'toString'");
+        return buffer;
     }
 }

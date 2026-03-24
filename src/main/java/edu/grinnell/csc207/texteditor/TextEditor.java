@@ -1,22 +1,77 @@
 package edu.grinnell.csc207.texteditor;
 
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+import com.googlecode.lanterna.screen.Screen;
+
 /**
  * The driver for the TextEditor Application.
  */
 public class TextEditor {
 
+    public static void drawBuffer(GapBuffer buf, Screen screen) throws IOException {
+        screen.clear();
+        for(int i = 0; i < buf.getSize(); i++) {
+        char c = buf.getChar(i);
+        TextCharacter ch = TextCharacter.fromCharacter(c)[0];
+        screen.setCharacter(0, i, ch);
+        }
+        screen.setCursorPosition(new TerminalPosition(0, buf.getCursorPosition()));
+        screen.refresh();
+    }
+
     /**
      * The main entry point for the TextEditor application.
      * @param args command-line arguments.
      */
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         if (args.length != 1) {
             System.err.println("Usage: java TextEditor <filename>");
             System.exit(1);
         }
 
-        // TODO: fill me in with a text editor TUI!
-        String path = args[0];
-        System.out.format("Loading %s...\n", path);
+        GapBuffer buf = new GapBuffer();
+
+        Path path = Paths.get(args[0]);
+        if (Files.exists(path) && Files.isRegularFile(path)) {
+            String contents = Files.readString(path);
+            for (int i = 0; i < contents.length(); i++) {
+                buf.insert(contents.charAt(i));
+            }
+        }
+
+
+        Screen screen = new DefaultTerminalFactory().createScreen();
+        screen.startScreen();
+    
+        boolean isRunning = true;
+        while (isRunning) {
+        KeyStroke stroke = screen.readInput();
+        if(stroke.getKeyType() == KeyType.Character) {
+            buf.insert(stroke.getCharacter());
+        } else if(stroke.getKeyType() == KeyType.ArrowLeft) {
+            buf.moveLeft();
+        } else if(stroke.getKeyType() == KeyType.ArrowRight) {
+            buf.moveRight();
+        } else if(stroke.getKeyType() == KeyType.Backspace) {
+            buf.delete();
+        } else if(stroke.getKeyType() == KeyType.Escape) {
+            isRunning = false;
+        }
+        drawBuffer(buf, screen);
+    }
+    
+    screen.stopScreen();
+
+    Files.writeString(path, buf.toString());
     }
 }

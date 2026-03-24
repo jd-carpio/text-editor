@@ -1,11 +1,7 @@
 package edu.grinnell.csc207.inheritance;
 
 /** A programmer. */
-public class Programmer implements Employee {
-
-    private String name;
-
-    private String id;
+public class Programmer extends AbstractEmployee {
 
     /**
      * Constructs a new programmer.
@@ -14,25 +10,16 @@ public class Programmer implements Employee {
      * @param id the programmer's ID.
      */
     public Programmer(String name, String id) {
-        this.name = "(PROG) " + name;
-        this.id = id;
+        super(name, id);
     }
-
-    /** @return the programmer's name. */
-    public String getName() {
-        return name;
-    }
-
-    /** @return the programmer's ID. */
-    public String getId() {
-        return id;
-    }
-
+    
+    @Override
     /** @return the programmer's salary. */
     public int getSalary() {
         return 80000 * 2;
     }
 
+    @Override
     /** @return the programmer's work noise. */
     public String makeWorkNoise() {
         return "Clack clack clack";
