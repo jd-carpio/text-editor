@@ -7,14 +7,14 @@ public class GapBuffer implements Buffer {
     private char[] buffer;
     
     private int bufSize;
-    private int strSize;
+    private int strSize = 0;
     private int cursorIndex;
     private int afterIndex;
 
     public GapBuffer() {
         bufSize = 10;
         cursorIndex = 0;
-        afterIndex = 7;
+        afterIndex = bufSize;
         
         buffer = new char[bufSize];
     }
@@ -38,7 +38,7 @@ public class GapBuffer implements Buffer {
             expandBuffer();
         }
         buffer[cursorIndex] = ch;
-        cursorIndex = Math.min(bufSize, cursorIndex + 1);
+        cursorIndex++;
         strSize++;
     }
 

@@ -23,9 +23,9 @@ public class TextEditor {
         for(int i = 0; i < buf.getSize(); i++) {
         char c = buf.getChar(i);
         TextCharacter ch = TextCharacter.fromCharacter(c)[0];
-        screen.setCharacter(0, i, ch);
+        screen.setCharacter(i, 0, ch);
         }
-        screen.setCursorPosition(new TerminalPosition(0, buf.getCursorPosition()));
+        screen.setCursorPosition(new TerminalPosition(buf.getCursorPosition(), 0));
         screen.refresh();
     }
 
