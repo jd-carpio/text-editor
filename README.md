@@ -9,6 +9,8 @@
 
 ## Changelog
 
++ final corrections by jd-carpio
+    Worked in the final corrections. Debugged implementation of Buffer.java function. Corrected style errors. Added comments as documentation for all methods in multiple java files. Corrected part 2 of README file.
 + update by jd-carpio
     Updated and debuged some implementations in GapBuffer and TextEditor
 + Co-authored-by: ek2902, 15 files changed.
