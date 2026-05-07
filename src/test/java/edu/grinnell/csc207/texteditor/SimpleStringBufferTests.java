@@ -9,7 +9,7 @@ import net.jqwik.api.*;
 import net.jqwik.api.constraints.*;
 
 public class SimpleStringBufferTests {
-    
+
     @Test
     public void insertDelete() {
         SimpleStringBuffer s = new SimpleStringBuffer();
@@ -43,7 +43,7 @@ public class SimpleStringBufferTests {
         assertEquals('&', s.getChar(2));
     }
 
-   @Test
+    @Test
     public void edgeCaseCursor() {
         SimpleStringBuffer s = new SimpleStringBuffer();
         s.insert('c');
@@ -54,12 +54,12 @@ public class SimpleStringBufferTests {
         s.moveLeft();
         s.moveLeft();
         s.moveLeft();
-        assertEquals(0, s.getCursorPosition());    
+        assertEquals(0, s.getCursorPosition());
         s.moveRight();
         s.moveRight();
         s.moveRight();
         s.moveRight();
-        assertEquals(2, s.getCursorPosition());       
+        assertEquals(2, s.getCursorPosition());
     }
 
     @Test
@@ -71,12 +71,12 @@ public class SimpleStringBufferTests {
         s.delete();
         s.delete();
         s.delete();
-        assertEquals(0, s.getCursorPosition());    
-        assertEquals(0, s.getSize());       
+        assertEquals(0, s.getCursorPosition());
+        assertEquals(0, s.getSize());
     }
 
     @Property
-    public boolean bufferSize (@ForAll @IntRange(min = 0, max = 1000) int sz) {
+    public boolean bufferSize(@ForAll @IntRange(min = 0, max = 1000) int sz) {
         SimpleStringBuffer s = new SimpleStringBuffer();
         for (int i = 0; i < sz; i++) {
             s.insert('a');

@@ -10,8 +10,8 @@ public class Manager extends AbstractEmployee {
     /**
      * Constructs a new manager.
      *
-     * @param name the manager's name.
-     * @param id the manager's ID.
+     * @param name      the manager's name.
+     * @param id        the manager's ID.
      * @param reportees the manager's direct reports.
      */
     public Manager(String name, String id, List<Employee> reportees) {
@@ -19,14 +19,20 @@ public class Manager extends AbstractEmployee {
         this.reportees = reportees;
     }
 
+    /** 
+     * Get the salary of the manager
+     * @return the manager's salary. 
+     * */
     @Override
-    /** @return the manager's salary. */
     public int getSalary() {
         return 120000 * 3;
     }
 
+    /** 
+     * The noise of the manager
+     * @return the manager's work noise. 
+     * */
     @Override
-    /** @return the manager's work noise. */
     public String makeWorkNoise() {
         return "Do Work Do Work Do Work";
     }

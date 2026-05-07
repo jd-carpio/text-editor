@@ -52,7 +52,6 @@ public class GapBufferTests {
         assertEquals("axxxxxxxxbc", s.toString());
     }
 
-
     @Test
     public void deleteEdge() {
         GapBuffer s = new GapBuffer();
@@ -91,5 +90,14 @@ public class GapBufferTests {
         s.delete();
         assertEquals(0, s.getSize());
         assertEquals("", s.toString());
-    } 
+    }
+
+     @Property
+    public boolean bufferSize(@ForAll @IntRange(min = 0, max = 1000) int sz) {
+        SimpleStringBuffer s = new SimpleStringBuffer();
+        for (int i = 0; i < sz; i++) {
+            s.insert('a');
+        }
+        return s.getSize() == sz;
+    }
 }

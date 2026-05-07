@@ -35,7 +35,7 @@ public class LinkedListIntTests {
     @Test
     public void listGetSeveral() {
         LinkedListInt l = new LinkedListInt();
-        int[] elements = new int[] {3, 8, 7, 2, 6, 5, 0};
+        int[] elements = new int[] { 3, 8, 7, 2, 6, 5, 0 };
         for (int i = 0; i < elements.length; i++) {
             l.add(elements[i]);
         }
@@ -66,11 +66,11 @@ public class LinkedListIntTests {
         l.add(7);
         l.add(1);
         l.add(9);
-        
+
         assertEquals(7, l.remove(2));
         assertEquals(8, l.get(1));
         assertEquals(1, l.get(2));
-        
+
         assertEquals(5, l.remove(0));
         assertEquals(8, l.get(0));
 

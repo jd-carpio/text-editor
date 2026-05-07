@@ -24,7 +24,7 @@ public class LinkedListStringTests {
     @Test
     public void listGetSeveral() {
         LinkedListString l = new LinkedListString();
-        String[] elements = new String[] {"a", "b", "c", "d", "e", "f", "g"};
+        String[] elements = new String[] { "a", "b", "c", "d", "e", "f", "g" };
         for (int i = 0; i < elements.length; i++) {
             l.add(elements[i]);
         }
@@ -64,11 +64,11 @@ public class LinkedListStringTests {
         l.add("&");
 
         // @ #
-        
+
         assertEquals(".", l.remove(2));
         assertEquals("@", l.get(1));
         assertEquals("#", l.get(2));
-        
+
         assertEquals("!", l.remove(0));
         assertEquals("@", l.get(0));
 

@@ -10,8 +10,8 @@ public class CEO extends AbstractEmployee {
     /**
      * Constructs a new CEO.
      *
-     * @param name the CEO's name.
-     * @param id the CEO's ID.
+     * @param name      the CEO's name.
+     * @param id        the CEO's ID.
      * @param reportees the CEO's direct reports.
      */
     public CEO(String name, String id, List<Employee> reportees) {
@@ -19,14 +19,14 @@ public class CEO extends AbstractEmployee {
         this.reportees = reportees;
     }
 
-    @Override
     /** @return the CEO's salary. */
+    @Override
     public int getSalary() {
         return 80000 * 100;
     }
 
-    @Override
     /** @return the CEO's work noise. */
+    @Override
     public String makeWorkNoise() {
         return "Do More Work More Do More Work More Do More Work";
     }

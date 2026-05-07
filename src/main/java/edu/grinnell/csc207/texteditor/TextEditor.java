@@ -18,12 +18,18 @@ import com.googlecode.lanterna.screen.Screen;
  */
 public class TextEditor {
 
+    /**
+     * Draws the current buffer to the screen
+     * @param buf the gap buffer that we will use to draw
+     * @param screen the screen to draw the text into
+     * @throws IOException if we fail to get the screen
+     */
     public static void drawBuffer(GapBuffer buf, Screen screen) throws IOException {
         screen.clear();
-        for(int i = 0; i < buf.getSize(); i++) {
-        char c = buf.getChar(i);
-        TextCharacter ch = TextCharacter.fromCharacter(c)[0];
-        screen.setCharacter(i, 0, ch);
+        for (int i = 0; i < buf.getSize(); i++) {
+            char c = buf.getChar(i);
+            TextCharacter ch = TextCharacter.fromCharacter(c)[0];
+            screen.setCharacter(i, 0, ch);
         }
         screen.setCursorPosition(new TerminalPosition(buf.getCursorPosition(), 0));
         screen.refresh();
@@ -31,7 +37,9 @@ public class TextEditor {
 
     /**
      * The main entry point for the TextEditor application.
+     * 
      * @param args command-line arguments.
+     * @throws IOException if the screen or file operations fail
      */
     public static void main(String[] args) throws IOException {
         if (args.length != 1) {
@@ -48,30 +56,30 @@ public class TextEditor {
                 buf.insert(contents.charAt(i));
             }
         }
-
-
+        
         Screen screen = new DefaultTerminalFactory().createScreen();
         screen.startScreen();
-    
+
+
         boolean isRunning = true;
         while (isRunning) {
-        KeyStroke stroke = screen.readInput();
-        if(stroke.getKeyType() == KeyType.Character) {
-            buf.insert(stroke.getCharacter());
-        } else if(stroke.getKeyType() == KeyType.ArrowLeft) {
-            buf.moveLeft();
-        } else if(stroke.getKeyType() == KeyType.ArrowRight) {
-            buf.moveRight();
-        } else if(stroke.getKeyType() == KeyType.Backspace) {
-            buf.delete();
-        } else if(stroke.getKeyType() == KeyType.Escape) {
-            isRunning = false;
+            drawBuffer(buf, screen);
+            KeyStroke stroke = screen.readInput();
+            if (stroke.getKeyType() == KeyType.Character) {
+                buf.insert(stroke.getCharacter());
+            } else if (stroke.getKeyType() == KeyType.ArrowLeft) {
+                buf.moveLeft();
+            } else if (stroke.getKeyType() == KeyType.ArrowRight) {
+                buf.moveRight();
+            } else if (stroke.getKeyType() == KeyType.Backspace) {
+                buf.delete();
+            } else if (stroke.getKeyType() == KeyType.Escape) {
+                isRunning = false;
+            }
         }
-        drawBuffer(buf, screen);
-    }
-    
-    screen.stopScreen();
 
-    Files.writeString(path, buf.toString());
+        screen.stopScreen();
+
+        Files.writeString(path, buf.toString());
     }
 }
